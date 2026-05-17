@@ -35,9 +35,21 @@
         <span class="session-badge" id="londonBadge">LON</span>
         <span class="session-badge" id="newYorkBadge">NYC</span>
       </div>
+      <button class="btn-alert" onclick="openAlertModal()" style="background:#0088cc; color:white; border:none; padding:6px 12px; border-radius:4px; font-weight:bold; cursor:pointer; margin-right:10px;">🔔 Alerts</button>
       <button class="btn-refresh" onclick="refreshAllData()" id="refreshBtn">↻ Refresh</button>
     </div>
   </nav>
+
+  <!-- ===================== TELEGRAM MODAL ===================== -->
+  <div id="alertModal" class="modal-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:999; justify-content:center; align-items:center;">
+    <div class="modal-content" style="background:var(--bg2); padding:30px; border-radius:8px; border:1px solid var(--panel-border); text-align:center; max-width:400px;">
+      <h3 style="margin-top:0; color:#0088cc;">🤖 Get Automated Telegram Alerts</h3>
+      <p style="color:var(--text2); font-size:14px; margin-bottom:20px;">Want to get notified the exact second the new COT data drops every Friday?</p>
+      <a href="https://t.me/DhruvilForex_bot" target="_blank" style="display:inline-block; background:#0088cc; color:white; padding:10px 20px; text-decoration:none; border-radius:6px; font-weight:bold; margin-bottom:15px;">👉 Open Telegram Bot</a>
+      <p style="font-size:12px; color:var(--text3); margin-bottom:20px;">Just press <b>START</b> in the chat to register your phone!</p>
+      <button onclick="closeAlertModal()" style="background:transparent; color:var(--text); border:1px solid var(--panel-border); padding:6px 15px; border-radius:4px; cursor:pointer;">Close</button>
+    </div>
+  </div>
 
   <!-- ===================== TABS ===================== -->
   <div class="tab-bar">

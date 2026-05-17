@@ -95,6 +95,13 @@ function initMarketStatus() {
   }
 }
 
+function openAlertModal() {
+  document.getElementById('alertModal').style.display = 'flex';
+}
+function closeAlertModal() {
+  document.getElementById('alertModal').style.display = 'none';
+}
+
 function refreshAllData() {
   const btn = document.getElementById('refreshBtn');
   btn.innerText = 'Refreshing...';

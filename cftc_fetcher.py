@@ -24,44 +24,47 @@ CURRENCY_MAP = {
 }
 
 def send_telegram_alert(message_text):
-    global CHAT_ID
-    if not CHAT_ID:
-        # Fetch the chat ID from your recent messages
-        url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/getUpdates"
-        try:
-            req = urllib.request.Request(url)
-            resp = urllib.request.urlopen(req)
-            data = json.loads(resp.read().decode('utf-8'))
-            
-            if len(data['result']) > 0:
-                # Get the chat ID of the last person who messaged the bot
-                CHAT_ID = data['result'][-1]['message']['chat']['id']
-                print(f"Found your Telegram Chat ID: {CHAT_ID}")
-            else:
-                print("\n⚠️ TELEGRAM ERROR:")
-                print("I don't know who to send the message to yet!")
-                print("Please open Telegram, search for @DhruvilForex_bot, press START, and send it a message like 'hello'.")
-                print("Then run this script again!\n")
-                return
-        except Exception as e:
-            print(f"Error connecting to Telegram: {e}")
-            return
-
-    # Send the actual message
-    send_url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
-    params = {
-        'chat_id': CHAT_ID,
-        'text': message_text,
-        'parse_mode': 'HTML'
-    }
+    # Fetch all recent chat IDs from the bot's inbox
+    url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/getUpdates"
+    chat_ids = set()
     
     try:
-        data = urllib.parse.urlencode(params).encode('utf-8')
-        req = urllib.request.Request(send_url, data=data)
-        urllib.request.urlopen(req)
-        print("✅ Alert successfully sent to your phone!")
+        req = urllib.request.Request(url)
+        resp = urllib.request.urlopen(req)
+        data = json.loads(resp.read().decode('utf-8'))
+        
+        for result in data.get('result', []):
+            if 'message' in result:
+                chat_ids.add(result['message']['chat']['id'])
+                
     except Exception as e:
-        print(f"Failed to send Telegram message: {e}")
+        print(f"Error connecting to Telegram: {e}")
+        return
+
+    # Add your own hardcoded chat ID here just in case!
+    if CHAT_ID:
+        chat_ids.add(CHAT_ID)
+        
+    if not chat_ids:
+        print("⚠️ No subscribers found in the bot's inbox.")
+        return
+
+    # Send the actual message to ALL subscribers
+    send_url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
+    
+    for c_id in chat_ids:
+        params = {
+            'chat_id': c_id,
+            'text': message_text,
+            'parse_mode': 'HTML'
+        }
+        try:
+            req_data = urllib.parse.urlencode(params).encode('utf-8')
+            req = urllib.request.Request(send_url, data=req_data)
+            urllib.request.urlopen(req)
+            print(f"✅ Alert successfully sent to user {c_id}!")
+        except Exception as e:
+            print(f"Failed to send Telegram message to {c_id}: {e}")
 
 def fetch_cftc_zip():
     print("Downloading 2026 CFTC Data...")
