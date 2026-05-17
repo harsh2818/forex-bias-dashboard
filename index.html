@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ForexBias Pro – Institutional Bias Dashboard</title>
+  <meta name="description" content="Professional Forex Bias Dashboard tracking COT data, CME positioning, macroeconomic fundamentals, and currency strength for institutional-grade trading decisions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== TOP NAV ===================== -->
+  <nav class="topnav">
+    <div class="nav-brand">
+      <div class="nav-logo">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">ForexBias <span class="logo-pro">PRO</span></span>
+      </div>
+      <div class="nav-tagline">Institutional Bias Dashboard</div>
+    </div>
+    <div class="nav-center">
+      <div class="market-status">
+        <span class="status-dot" id="marketDot"></span>
+        <span id="marketStatus">LOADING...</span>
+      </div>
+      <div class="live-time" id="liveTime"></div>
+    </div>
+    <div class="nav-right">
+      <div class="nav-session-badges">
+        <span class="session-badge" id="sydneyBadge">SYD</span>
+        <span class="session-badge" id="tokyoBadge">TYO</span>
+        <span class="session-badge" id="londonBadge">LON</span>
+        <span class="session-badge" id="newYorkBadge">NYC</span>
+      </div>
+      <button class="btn-refresh" onclick="refreshAllData()" id="refreshBtn">↻ Refresh</button>
+    </div>
+  </nav>
+
+  <!-- ===================== TABS ===================== -->
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="showTab('overview', this)">📊 Overview</button>
+    <button class="tab-btn" onclick="showTab('cot', this)">📋 COT Analysis</button>
+    <button class="tab-btn" onclick="showTab('macro', this)">🌐 Macro & Fundamentals</button>
+    <button class="tab-btn" onclick="showTab('cme', this)">🏛️ CME Data</button>
+    <button class="tab-btn" onclick="showTab('bias', this)">🎯 Bias Matrix</button>
+    <button class="tab-btn" onclick="showTab('pairs', this)">💱 Pair Recommendations</button>
+    <button class="tab-btn" onclick="showTab('intermarket', this)">🔗 Intermarket</button>
+  </div>
+
+  <!-- ===================== CONTENT WRAPPER ===================== -->
+  <main class="main-content">
+
+    <!-- ===== TAB: OVERVIEW ===== -->
+    <section class="tab-content active" id="tab-overview">
+
+      <!-- Metric Cards Row -->
+      <div class="cards-row">
+        <div class="metric-card card-dxy">
+          <div class="card-label">DXY Index</div>
+          <div class="card-value" id="dxyValue">104.32</div>
+          <div class="card-change positive" id="dxyChange">▲ +0.31 (+0.30%)</div>
+          <div class="card-sub">Weekly: <span class="positive">▲ +0.82%</span></div>
+        </div>
+        <div class="metric-card card-vix">
+          <div class="card-label">VIX (Risk)</div>
+          <div class="card-value" id="vixValue">18.45</div>
+          <div class="card-change negative" id="vixChange">▼ -1.23 (-6.24%)</div>
+          <div class="card-sub">Sentiment: <span class="positive">Risk-ON</span></div>
+        </div>
+        <div class="metric-card card-gold">
+          <div class="card-label">Gold (XAU/USD)</div>
+          <div class="card-value" id="goldValue">3,247</div>
+          <div class="card-change positive" id="goldChange">▲ +18.4 (+0.57%)</div>
+          <div class="card-sub">COT Bias: <span class="positive">Bullish</span></div>
+        </div>
+        <div class="metric-card card-crude">
+          <div class="card-label">Crude Oil (WTI)</div>
+          <div class="card-value" id="crudValue">78.14</div>
+          <div class="card-change negative" id="crudChange">▼ -0.92 (-1.16%)</div>
+          <div class="card-sub">Impact: <span class="negative">CAD bearish</span></div>
+        </div>
+        <div class="metric-card card-bonds">
+          <div class="card-label">US10Y Yield</div>
+          <div class="card-value" id="bondsValue">4.62%</div>
+          <div class="card-change positive" id="bondsChange">▲ +0.04</div>
+          <div class="card-sub">USD Impact: <span class="positive">Bullish</span></div>
+        </div>
+        <div class="metric-card card-rates">
+          <div class="card-label">Fed Rate</div>
+          <div class="card-value">5.25%</div>
+          <div class="card-change neutral">Hold — Next: Jul</div>
+          <div class="card-sub">Divergence: <span class="positive">USD+</span></div>
+        </div>
+      </div>
+
+      <!-- Currency Strength + Bias Row -->
+      <div class="two-col-row">
+        <div class="panel" style="flex:1.3">
+          <div class="panel-header">
+            <span class="panel-title">⚡ Currency Strength Meter</span>
+            <span class="panel-badge">Live</span>
+          </div>
+          <div class="strength-grid" id="strengthGrid"></div>
+        </div>
+        <div class="panel" style="flex:0.9">
+          <div class="panel-header">
+            <span class="panel-title">🎯 Overall Bias Snapshot</span>
+            <span class="panel-badge">Daily</span>
+          </div>
+          <div class="bias-snapshot" id="biasSnapshot"></div>
+        </div>
+      </div>
+
+      <!-- COT Snapshot + Risk Sentiment -->
+      <div class="two-col-row">
+        <div class="panel" style="flex:1">
+          <div class="panel-header">
+            <span class="panel-title">📋 COT Net Positioning (Leverage Funds)</span>
+            <span class="panel-badge">Weekly CFTC</span>
+          </div>
+          <canvas id="cotOverviewChart" height="180"></canvas>
+        </div>
+        <div class="panel" style="flex:1">
+          <div class="panel-header">
+            <span class="panel-title">🌡️ Risk Sentiment Gauge</span>
+            <span class="panel-badge">Live</span>
+          </div>
+          <div class="sentiment-gauge-container">
+            <canvas id="sentimentGauge" width="280" height="160"></canvas>
+            <div class="sentiment-labels">
+              <div class="sentiment-item"><span class="dot green"></span> Risk-ON (AUD, NZD, EM)</div>
+              <div class="sentiment-item"><span class="dot red"></span> Risk-OFF (JPY, CHF, USD)</div>
+              <div class="sentiment-item"><span class="dot yellow"></span> Mixed / Neutral</div>
+            </div>
+          </div>
+          <div class="macro-quick-list" id="macroQuickList"></div>
+        </div>
+      </div>
+
+      <!-- Key Events This Week -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">📅 High-Impact Events This Week</span>
+          <span class="panel-badge">Economic Calendar</span>
+        </div>
+        <div class="events-grid" id="eventsGrid"></div>
+      </div>
+
+    </section>
+
+    <!-- ===== TAB: COT ANALYSIS ===== -->
+    <section class="tab-content" id="tab-cot">
+
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">📋 Commitments of Traders — Full Analysis</span>
+          <div class="panel-controls">
+            <select id="cotPairSelect" class="ctrl-select" onchange="renderCOTDetail()">
+              <option value="EUR">EUR (Euro FX)</option>
+              <option value="GBP">GBP (British Pound)</option>
+              <option value="JPY">JPY (Japanese Yen)</option>
+              <option value="CHF">CHF (Swiss Franc)</option>
+              <option value="CAD">CAD (Canadian Dollar)</option>
+              <option value="AUD">AUD (Australian Dollar)</option>
+              <option value="NZD">NZD (New Zealand Dollar)</option>
+            </select>
+            <button class="btn-small" onclick="renderCOTDetail()">Load</button>
+          </div>
+        </div>
+
+        <!-- COT Cards -->
+        <div class="cot-cards-row" id="cotCards"></div>
+
+        <!-- COT Charts -->
+        <div class="two-col-row" style="margin-top:20px">
+          <div style="flex:1">
+            <h4 class="chart-sub-title">Net Positions — Leverage Funds vs Commercials vs Asset Managers</h4>
+            <canvas id="cotDetailChart" height="220"></canvas>
+          </div>
+          <div style="flex:1">
+            <h4 class="chart-sub-title">COT Index (52-Week %ile Rank)</h4>
+            <canvas id="cotIndexChart" height="220"></canvas>
+          </div>
+        </div>
+
+        <!-- COT Interpretation -->
+        <div class="interpretation-box" id="cotInterpretation"></div>
+      </div>
+
+      <!-- All Currencies COT Table -->
+      <div class="panel" style="margin-top:20px">
+        <div class="panel-header">
+          <span class="panel-title">📊 COT Summary — All Major Currencies</span>
+          <span class="panel-badge">CFTC Week Ending May 13</span>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table" id="cotSummaryTable">
+            <thead>
+              <tr>
+                <th>Currency</th>
+                <th>Lev. Funds Net</th>
+                <th>Lev. Funds Chg</th>
+                <th>Asset Mgr Net</th>
+                <th>Commercials Net</th>
+                <th>COT Index</th>
+                <th>Signal</th>
+                <th>Strength</th>
+              </tr>
+            </thead>
+            <tbody id="cotTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===== TAB: MACRO & FUNDAMENTALS ===== -->
+    <section class="tab-content" id="tab-macro">
+
+      <!-- Central Bank Rates -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">🏦 Central Bank Interest Rates & Policy Stance</span>
+          <span class="panel-badge">Updated May 2026</span>
+        </div>
+        <div class="cb-grid" id="cbGrid"></div>
+      </div>
+
+      <!-- Rate Differentials -->
+      <div class="two-col-row" style="margin-top:20px">
+        <div class="panel" style="flex:1">
+          <div class="panel-header">
+            <span class="panel-title">📈 Rate Differential Matrix</span>
+            <span class="panel-badge">vs USD</span>
+          </div>
+          <canvas id="rateDiffChart" height="220"></canvas>
+        </div>
+        <div class="panel" style="flex:1">
+          <div class="panel-header">
+            <span class="panel-title">📊 Inflation vs Target</span>
+            <span class="panel-badge">CPI YoY</span>
+          </div>
+          <canvas id="inflationChart" height="220"></canvas>
+        </div>
+      </div>
+
+      <!-- Geopolitical Risk -->
+      <div class="panel" style="margin-top:20px">
+        <div class="panel-header">
+          <span class="panel-title">🌍 Geopolitical & Macro Risk Monitor</span>
+          <span class="panel-badge">Active Themes</span>
+        </div>
+        <div class="geo-grid" id="geoGrid"></div>
+      </div>
+
+      <!-- GDP & Employment Data -->
+      <div class="two-col-row" style="margin-top:20px">
+        <div class="panel" style="flex:1">
+          <div class="panel-header">
+            <span class="panel-title">📉 GDP Growth (QoQ %)</span>
+          </div>
+          <canvas id="gdpChart" height="200"></canvas>
+        </div>
+        <div class="panel" style="flex:1">
+          <div class="panel-header">
+            <span class="panel-title">👷 Unemployment Rate (%)</span>
+          </div>
+          <canvas id="unemploymentChart" height="200"></canvas>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===== TAB: CME DATA ===== -->
+    <section class="tab-content" id="tab-cme">
+
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">🏛️ CME FX Futures — Open Interest & Volume Analysis</span>
+          <span class="panel-badge">CME Group Data</span>
+        </div>
+
+        <div class="cme-cards-row" id="cmeCards"></div>
+
+        <div class="two-col-row" style="margin-top:20px">
+          <div style="flex:1">
+            <h4 class="chart-sub-title">Open Interest by Currency (Contracts)</h4>
+            <canvas id="cmeOIChart" height="220"></canvas>
+          </div>
+          <div style="flex:1">
+            <h4 class="chart-sub-title">Weekly Volume vs OI Trend</h4>
+            <canvas id="cmeVolumeChart" height="220"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Options Data -->
+      <div class="panel" style="margin-top:20px">
+        <div class="panel-header">
+          <span class="panel-title">📊 CME Options — Put/Call Ratio & Key Strikes</span>
+          <span class="panel-badge">Options Flow</span>
+        </div>
+        <div class="options-grid" id="optionsGrid"></div>
+        <div class="two-col-row" style="margin-top:16px">
+          <div style="flex:1">
+            <h4 class="chart-sub-title">Put/Call Ratio by Pair</h4>
+            <canvas id="putCallChart" height="200"></canvas>
+          </div>
+          <div style="flex:1">
+            <h4 class="chart-sub-title">Max Pain / Key Option Levels</h4>
+            <canvas id="optionLevelsChart" height="200"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- CME Resources -->
+      <div class="panel" style="margin-top:20px">
+        <div class="panel-header">
+          <span class="panel-title">🔗 CME Direct Resources & Tools</span>
+        </div>
+        <div class="resource-grid" id="cmeResources"></div>
+      </div>
+
+    </section>
+
+    <!-- ===== TAB: BIAS MATRIX ===== -->
+    <section class="tab-content" id="tab-bias">
+
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">🎯 Multi-Timeframe Bias Matrix — All Majors</span>
+          <div class="panel-controls">
+            <span style="font-size:12px;color:#888">Last Updated: <span id="biasUpdateTime"></span></span>
+          </div>
+        </div>
+        <div class="bias-legend">
+          <span class="bias-chip strong-bull">Strong Bullish</span>
+          <span class="bias-chip bull">Bullish</span>
+          <span class="bias-chip neutral">Neutral</span>
+          <span class="bias-chip bear">Bearish</span>
+          <span class="bias-chip strong-bear">Strong Bearish</span>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table bias-table" id="biasMatrixTable">
+            <thead>
+              <tr>
+                <th>Currency</th>
+                <th>Daily Bias</th>
+                <th>Weekly Bias</th>
+                <th>Short-Term (1-2w)</th>
+                <th>Long-Term (1-3m)</th>
+                <th>COT Signal</th>
+                <th>Macro Score</th>
+                <th>Overall</th>
+                <th>Key Drivers</th>
+              </tr>
+            </thead>
+            <tbody id="biasTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Currency Pair Strength Chart -->
+      <div class="two-col-row" style="margin-top:20px">
+        <div class="panel" style="flex:1">
+          <div class="panel-header"><span class="panel-title">📊 Bias Scores — Radar View</span></div>
+          <canvas id="biasRadarChart" height="280"></canvas>
+        </div>
+        <div class="panel" style="flex:1">
+          <div class="panel-header"><span class="panel-title">⚖️ Confluence Score Breakdown</span></div>
+          <canvas id="confluenceChart" height="280"></canvas>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===== TAB: PAIR RECOMMENDATIONS ===== -->
+    <section class="tab-content" id="tab-pairs">
+
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">💱 Best Pair Recommendations by Timeframe</span>
+          <span class="panel-badge">AI-Scored Confluences</span>
+        </div>
+        <div class="timeframe-tabs">
+          <button class="tf-tab active" onclick="showTFTab('daily', this)">📅 Daily</button>
+          <button class="tf-tab" onclick="showTFTab('weekly', this)">📆 Weekly</button>
+          <button class="tf-tab" onclick="showTFTab('shortterm', this)">⚡ Short-Term</button>
+          <button class="tf-tab" onclick="showTFTab('longterm', this)">🔭 Long-Term</button>
+        </div>
+        <div class="pair-recs-container" id="pairRecsContainer"></div>
+      </div>
+
+      <!-- Pair Strength Matrix -->
+      <div class="panel" style="margin-top:20px">
+        <div class="panel-header">
+          <span class="panel-title">📐 Pair Strength Analysis Matrix</span>
+          <span class="panel-badge">Major Crosses</span>
+        </div>
+        <div class="pair-matrix-wrapper" id="pairMatrix"></div>
+      </div>
+
+    </section>
+
+    <!-- ===== TAB: INTERMARKET ===== -->
+    <section class="tab-content" id="tab-intermarket">
+
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">🔗 Intermarket Correlation Analysis</span>
+          <span class="panel-badge">Cross-Asset</span>
+        </div>
+        <div class="two-col-row">
+          <div style="flex:1">
+            <h4 class="chart-sub-title">Gold vs USD Correlation (30-day rolling)</h4>
+            <canvas id="goldUsdChart" height="200"></canvas>
+          </div>
+          <div style="flex:1">
+            <h4 class="chart-sub-title">SPX vs JPY (Risk Sentiment)</h4>
+            <canvas id="spxJpyChart" height="200"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col-row" style="margin-top:20px">
+        <div class="panel" style="flex:1">
+          <div class="panel-header"><span class="panel-title">🛢️ Oil vs CAD Correlation</span></div>
+          <canvas id="oilCadChart" height="200"></canvas>
+        </div>
+        <div class="panel" style="flex:1">
+          <div class="panel-header"><span class="panel-title">📉 Bond Yields vs Currency Impact</span></div>
+          <canvas id="bondsChart" height="200"></canvas>
+        </div>
+      </div>
+
+      <!-- Correlation Table -->
+      <div class="panel" style="margin-top:20px">
+        <div class="panel-header">
+          <span class="panel-title">🔢 Asset Correlation Matrix</span>
+          <span class="panel-badge">30-Day Pearson R</span>
+        </div>
+        <div id="correlationMatrix"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="dashboard-footer">
+    <span>ForexBias PRO — For Educational & Research Purposes Only | Data: CFTC COT, CME Group, Major Economic Releases</span>
+    <span>⚠️ Not Financial Advice. Always conduct your own analysis before trading.</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
