@@ -1,0 +1,113 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "updatedAt": "2026-04-02 \u2192 2026-06-12",
+    "note": "XAUUSD SMC strategy \u2014 paper phase active"
+  },
+  "strategies": [
+    {
+      "id": "smc-sweep-bos-fvg-fib",
+      "name": "XAUUSD Sweep \u2192 BOS + FVG \u2192 OTE Fib",
+      "status": "paper",
+      "pair": "XAUUSD",
+      "timeframe": "15m",
+      "source": "https://www.instagram.com/reel/DZce9kVxrnU/",
+      "description": "Refined SMC for gold: liquidity sweep \u2192 bullish BOS + FVG \u2192 fib low\u2192high. OTE entry at 0.618 retrace from impulse high, SL at origin, TP at 1.272 extension. London+NY sessions, breakeven at 1R.",
+      "rules": [
+        "INSTRUMENT: XAUUSD \u00b7 15-minute chart",
+        "SESSION: London 07\u201316 UTC + NY 13\u201321 UTC",
+        "HTF: 1H close above EMA50 required",
+        "RISK: Pause ~16h after 2 consecutive losses; max 2 losses/day",
+        "1. SWEEP: Swing low taken + close back above",
+        "2. BOS: Body close above prior swing high within 6h",
+        "3. FVG: Bullish gap \u22650.08\u00d7ATR in impulse",
+        "4. IMPULSE: \u22651.0\u00d7ATR displacement",
+        "5. FIB low\u2192high \u00b7 ENTRY: OTE at high \u2212 0.618\u00d7range",
+        "6. STOP: Below origin \u2212 0.15\u00d7ATR \u00b7 breakeven at 1R",
+        "7. TARGET: 1.272 extension \u00b7 spread $0.40"
+      ],
+      "tags": [
+        "smc",
+        "xauusd",
+        "liquidity-sweep",
+        "bos",
+        "fvg",
+        "fibonacci",
+        "15m"
+      ],
+      "fibSettings": {
+        "levels": [
+          0,
+          0.236,
+          0.382,
+          0.5,
+          0.618,
+          0.786,
+          1.0,
+          -0.272
+        ],
+        "draw": "low-to-high",
+        "entry": "OTE 0.618 retrace from high",
+        "stop": "fib 0 (origin)",
+        "target": "1.272 extension"
+      },
+      "backtest": {
+        "netPips": -228.5,
+        "winRate": 0.0,
+        "maxDrawdownPips": 228.5,
+        "profitFactor": 0.0,
+        "totalTrades": 1,
+        "period": "2026-04-02 \u2192 2026-06-12",
+        "equity": [
+          0.0,
+          -228.5
+        ],
+        "baseline": {
+          "netPips": -290.3,
+          "winRate": 16.7,
+          "profitFactor": 0.67,
+          "totalTrades": 6
+        },
+        "note": "Tuned = NY session + 1H EMA50 + 2-loss pause"
+      },
+      "paper": {
+        "startedAt": "2026-06-13",
+        "trades": 0,
+        "pnlPips": 0,
+        "openTrades": [],
+        "closedTrades": [],
+        "lastScan": "2026-06-13T14:22:00.784866+00:00"
+      }
+    },
+    {
+      "id": "slot-2",
+      "name": "Strategy Slot #2",
+      "status": "idea",
+      "pair": "\u2014",
+      "timeframe": "\u2014",
+      "source": "Empty",
+      "description": "Second strategy slot \u2014 add when ready.",
+      "rules": [],
+      "tags": [
+        "pending"
+      ],
+      "backtest": null,
+      "paper": null
+    },
+    {
+      "id": "slot-3",
+      "name": "Strategy Slot #3",
+      "status": "idea",
+      "pair": "\u2014",
+      "timeframe": "\u2014",
+      "source": "Empty",
+      "description": "Third strategy slot \u2014 add when ready.",
+      "rules": [],
+      "tags": [
+        "pending"
+      ],
+      "backtest": null,
+      "paper": null
+    }
+  ]
+}

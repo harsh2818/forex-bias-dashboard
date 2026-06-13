@@ -1,0 +1,24 @@
+name: Update Dashboard Data
+
+on:
+  schedule:
+    - cron: '0 22 * * 5'  # Friday 22:00 UTC — after COT release
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build data.json
+        run: python3 scripts/build_data.py
+      - name: Commit updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git diff --staged --quiet || git commit -m "chore: refresh dashboard data from CFTC and markets"
+          git push

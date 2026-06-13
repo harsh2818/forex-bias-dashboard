@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Strategy Lab – ForexBias Pro</title>
+  <meta name="description" content="Backtest and paper trade forex strategies before going live." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="lab.css" />
+</head>
+<body class="lab-body">
+
+  <nav class="topnav lab-nav">
+    <div class="nav-brand">
+      <a href="index.html" class="nav-logo nav-link-back">← Bias Dashboard</a>
+      <div class="nav-tagline">Strategy Lab</div>
+    </div>
+    <div class="nav-center">
+      <div class="lab-pipeline-mini">
+        <span class="pipe-step active">Idea</span>
+        <span class="pipe-arrow">→</span>
+        <span class="pipe-step">Backtest</span>
+        <span class="pipe-arrow">→</span>
+        <span class="pipe-step active">Paper</span>
+        <span class="pipe-arrow">→</span>
+        <span class="pipe-step muted">Live</span>
+      </div>
+    </div>
+    <div class="nav-right">
+      <div class="live-time" id="liveTime"></div>
+      <button class="btn-refresh" id="refreshBtn">↻ Refresh</button>
+    </div>
+  </nav>
+
+  <div id="loadingOverlay" class="loading-overlay hidden">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Loading strategies…</div>
+  </div>
+  <div id="toastRoot" class="toast-root"></div>
+
+  <div class="lab-tab-bar">
+    <button class="tab-btn active" data-lab-tab="library">📚 Strategy Library</button>
+    <button class="tab-btn" data-lab-tab="backtest">📈 Backtest Results</button>
+    <button class="tab-btn" data-lab-tab="paper">📝 Paper Trading</button>
+    <button class="tab-btn" data-lab-tab="howto">❓ How It Works</button>
+  </div>
+
+  <main class="main-content lab-main">
+
+    <!-- LIBRARY -->
+    <section class="lab-section active" id="lab-library">
+      <div class="lab-stats-row" id="labStatsRow"></div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Strategy Library</span>
+          <span class="panel-badge" id="strategyCount">0 strategies</span>
+        </div>
+        <p class="lab-intro">Add rules from reels or your own research. Each strategy moves through backtest → paper → live (optional).</p>
+        <div class="strategy-grid" id="strategyGrid"></div>
+      </div>
+
+      <div class="panel lab-detail-panel" id="strategyDetailPanel">
+        <div class="panel-header">
+          <span class="panel-title" id="detailTitle">Select a strategy</span>
+          <span class="status-badge idea" id="detailStatus">IDEA</span>
+        </div>
+        <div id="strategyDetail">
+          <div class="empty-state">Click a strategy card above to view rules, backtest stats, and paper trades.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BACKTEST -->
+    <section class="lab-section" id="lab-backtest">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Backtest Results</span>
+          <span class="panel-badge">Historical simulation</span>
+        </div>
+        <div class="lab-empty-hero" id="backtestEmpty">
+          <div class="empty-icon">📊</div>
+          <h3>No backtests yet</h3>
+          <p>Once you send a strategy, we run it on 3–5 years of history and show equity curve, win rate, and drawdown here.</p>
+        </div>
+        <div class="backtest-dashboard hidden" id="backtestDashboard">
+          <div class="compare-table-wrap" id="compareTable"></div>
+          <div class="backtest-metrics" id="backtestMetrics"></div>
+          <div class="two-col-row">
+            <div class="panel inner-panel">
+              <div class="panel-header"><span class="panel-title">Equity Curve</span></div>
+              <canvas id="equityChart" height="220"></canvas>
+            </div>
+            <div class="panel inner-panel">
+              <div class="panel-header"><span class="panel-title">Monthly Returns</span></div>
+              <canvas id="monthlyChart" height="220"></canvas>
+            </div>
+          </div>
+          <div class="panel inner-panel">
+            <div class="panel-header"><span class="panel-title">Trade Log</span></div>
+            <div class="table-wrapper">
+              <table class="data-table" id="backtestTradesTable">
+                <thead>
+                  <tr>
+                    <th>#</th><th>Date</th><th>Dir</th><th>Entry</th><th>Exit</th><th>SL</th><th>TP</th><th>Pips</th><th>Result</th>
+                  </tr>
+                </thead>
+                <tbody id="backtestTradesBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAPER -->
+    <section class="lab-section" id="lab-paper">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Paper Trading Monitor</span>
+          <span class="panel-badge live-badge">Simulated · No real money</span>
+        </div>
+        <div class="paper-cmd panel inner-panel">
+          <code>python3 scripts/paper/run_paper.py</code>
+          <span class="panel-badge live-badge">Run daily · virtual only</span>
+        </div>
+        <div class="paper-summary" id="paperSummary"></div>
+        <div class="lab-empty-hero" id="paperEmpty">
+          <div class="empty-icon">📝</div>
+          <h3>Paper trading not started</h3>
+          <p>After a strategy passes backtest, it runs here on live prices for 2–3 months. Virtual P&amp;L only.</p>
+        </div>
+        <div class="table-wrapper hidden" id="paperTableWrap">
+          <table class="data-table" id="paperTradesTable">
+            <thead>
+              <tr>
+                <th>Strategy</th><th>Opened</th><th>Pair</th><th>Dir</th><th>Entry</th><th>SL</th><th>TP</th><th>Status</th><th>P&amp;L (pips)</th>
+              </tr>
+            </thead>
+            <tbody id="paperTradesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW TO -->
+    <section class="lab-section" id="lab-howto">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">How Strategy Lab Works</span>
+        </div>
+        <div class="howto-grid">
+          <div class="howto-card">
+            <div class="howto-num">1</div>
+            <h4>Define rules</h4>
+            <p>Send strategy from a reel or your notes. We write exact if-then rules: pair, timeframe, entry, SL, TP, filters.</p>
+          </div>
+          <div class="howto-card">
+            <div class="howto-num">2</div>
+            <h4>Backtest</h4>
+            <p>Run on years of OHLC data with spread included. Review equity curve, drawdown, profit factor. Discard if weak.</p>
+          </div>
+          <div class="howto-card">
+            <div class="howto-num">3</div>
+            <h4>Paper trade</h4>
+            <p>Same rules on live prices for 2–3 months. Log every virtual trade. Compare to backtest.</p>
+          </div>
+          <div class="howto-card">
+            <div class="howto-num">4</div>
+            <h4>Go live (optional)</h4>
+            <p>Only after paper looks acceptable. Small size, strict risk limits, kill switch. Never skip steps 2–3.</p>
+          </div>
+        </div>
+        <div class="howto-warning">
+          ⚠️ Past backtest performance does not guarantee future results. Paper trading is required before any live capital.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="dashboard-footer">
+    <span>Strategy Lab — Backtest &amp; Paper Trade Only | Not Financial Advice</span>
+    <span id="labFooterMeta">ForexBias Pro</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script type="module" src="js/lab/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1197 @@
+{
+  "meta": {
+    "version": "2.0.0",
+    "generatedAt": "2026-06-13T13:18:09.736108+00:00",
+    "cotReportDate": "2026-06-09",
+    "sources": [
+      "CFTC COT",
+      "Yahoo Finance",
+      "Computed Bias Engine"
+    ]
+  },
+  "metrics": {
+    "dxy": {
+      "value": 99.75,
+      "change": -0.11,
+      "pct": -0.11,
+      "weekly": -0.32
+    },
+    "vix": {
+      "value": 17.68,
+      "change": -1.76,
+      "pct": -9.05,
+      "weekly": -17.81
+    },
+    "gold": {
+      "value": 4215.0,
+      "change": 124.7,
+      "pct": 3.05,
+      "weekly": -2.82
+    },
+    "crude": {
+      "value": 84.88,
+      "change": -2.83,
+      "pct": -3.23,
+      "weekly": -6.25
+    },
+    "us10y": {
+      "value": 4.49,
+      "change": 0.02,
+      "pct": 0.45,
+      "weekly": -1.08
+    },
+    "fedRate": 5.25,
+    "riskSentiment": 65
+  },
+  "cot": {
+    "EUR": {
+      "net": -17388,
+      "chg": -29415,
+      "assetMgr": 281556,
+      "comm": -299345,
+      "oi": 871507,
+      "cotIndex": 0,
+      "signal": "bear",
+      "strength": 40,
+      "reportDate": "2026-06-09"
+    },
+    "GBP": {
+      "net": 22312,
+      "chg": -5041,
+      "assetMgr": -109656,
+      "comm": 99001,
+      "oi": 291371,
+      "cotIndex": 13,
+      "signal": "neutral",
+      "strength": 46,
+      "reportDate": "2026-06-09"
+    },
+    "JPY": {
+      "net": -99844,
+      "chg": -11781,
+      "assetMgr": -78076,
+      "comm": 123546,
+      "oi": 505075,
+      "cotIndex": 0,
+      "signal": "bear",
+      "strength": 40,
+      "reportDate": "2026-06-09"
+    },
+    "CHF": {
+      "net": -10785,
+      "chg": -836,
+      "assetMgr": -36553,
+      "comm": 59865,
+      "oi": 115412,
+      "cotIndex": 0,
+      "signal": "bear",
+      "strength": 40,
+      "reportDate": "2026-06-09"
+    },
+    "CAD": {
+      "net": -58623,
+      "chg": -14022,
+      "assetMgr": -73639,
+      "comm": 130981,
+      "oi": 383773,
+      "cotIndex": 9,
+      "signal": "bear",
+      "strength": 44,
+      "reportDate": "2026-06-09"
+    },
+    "AUD": {
+      "net": 42292,
+      "chg": -16508,
+      "assetMgr": -12083,
+      "comm": -49908,
+      "oi": 314177,
+      "cotIndex": 13,
+      "signal": "neutral",
+      "strength": 46,
+      "reportDate": "2026-06-09"
+    }
+  },
+  "cotHistory": {
+    "labels": [
+      "Mar 17",
+      "Mar 24",
+      "Mar 31",
+      "Apr 07",
+      "Apr 14",
+      "Apr 21",
+      "Apr 28",
+      "May 05",
+      "May 12",
+      "May 19",
+      "May 26",
+      "Jun 02",
+      "Jun 09"
+    ],
+    "EUR": [
+      -6952,
+      -13538,
+      3947,
+      882,
+      25382,
+      20317,
+      11594,
+      11846,
+      18003,
+      16317,
+      7296,
+      12027,
+      -17388
+    ],
+    "GBP": [
+      11768,
+      15716,
+      29932,
+      26533,
+      22331,
+      29137,
+      28882,
+      26049,
+      37302,
+      31369,
+      28829,
+      27353,
+      22312
+    ],
+    "JPY": [
+      -65429,
+      -54852,
+      -46182,
+      -51110,
+      -54445,
+      -68497,
+      -75802,
+      -52897,
+      -62440,
+      -64945,
+      -70508,
+      -88063,
+      -99844
+    ],
+    "CHF": [
+      513,
+      235,
+      1490,
+      -97,
+      -3421,
+      -3766,
+      -5174,
+      -6634,
+      -7708,
+      -4845,
+      -4823,
+      -9949,
+      -10785
+    ],
+    "CAD": [
+      -37852,
+      -31700,
+      -42910,
+      -44144,
+      -61404,
+      -64215,
+      -53828,
+      -47758,
+      -37663,
+      -38654,
+      -38095,
+      -44601,
+      -58623
+    ],
+    "AUD": [
+      45359,
+      49145,
+      52569,
+      45901,
+      43642,
+      48325,
+      47855,
+      56600,
+      55851,
+      61178,
+      60234,
+      58800,
+      42292
+    ]
+  },
+  "centralBanks": [
+    {
+      "bank": "Federal Reserve",
+      "currency": "USD",
+      "rate": 5.25,
+      "stance": "neutral",
+      "next": "Next FOMC",
+      "inflation": 3.4,
+      "gdp": 2.8,
+      "unemployment": 3.9,
+      "color": "#3b82f6"
+    },
+    {
+      "bank": "ECB",
+      "currency": "EUR",
+      "rate": 3.5,
+      "stance": "dovish",
+      "next": "Next ECB",
+      "inflation": 2.4,
+      "gdp": 0.6,
+      "unemployment": 6.5,
+      "color": "#6366f1"
+    },
+    {
+      "bank": "Bank of England",
+      "currency": "GBP",
+      "rate": 5.0,
+      "stance": "neutral",
+      "next": "Next BOE",
+      "inflation": 3.2,
+      "gdp": 0.7,
+      "unemployment": 4.3,
+      "color": "#a855f7"
+    },
+    {
+      "bank": "Bank of Japan",
+      "currency": "JPY",
+      "rate": 0.5,
+      "stance": "hawkish",
+      "next": "Next BOJ",
+      "inflation": 2.8,
+      "gdp": 1.1,
+      "unemployment": 2.5,
+      "color": "#ef4444"
+    },
+    {
+      "bank": "SNB",
+      "currency": "CHF",
+      "rate": 1.5,
+      "stance": "dovish",
+      "next": "Next SNB",
+      "inflation": 1.0,
+      "gdp": 0.5,
+      "unemployment": 2.5,
+      "color": "#14b8a6"
+    },
+    {
+      "bank": "Bank of Canada",
+      "currency": "CAD",
+      "rate": 4.75,
+      "stance": "dovish",
+      "next": "Next BOC",
+      "inflation": 2.9,
+      "gdp": 1.2,
+      "unemployment": 6.2,
+      "color": "#f97316"
+    },
+    {
+      "bank": "RBA",
+      "currency": "AUD",
+      "rate": 4.1,
+      "stance": "neutral",
+      "next": "Next RBA",
+      "inflation": 3.6,
+      "gdp": 1.5,
+      "unemployment": 4.1,
+      "color": "#22c55e"
+    },
+    {
+      "bank": "RBNZ",
+      "currency": "NZD",
+      "rate": 5.25,
+      "stance": "dovish",
+      "next": "Next RBNZ",
+      "inflation": 4.0,
+      "gdp": 0.2,
+      "unemployment": 4.4,
+      "color": "#eab308"
+    }
+  ],
+  "bias": {
+    "USD": {
+      "daily": 1,
+      "weekly": 0,
+      "shortTerm": 1,
+      "longTerm": 1,
+      "cotSignal": "inverse pairs",
+      "macroScore": 7.5,
+      "drivers": [
+        "Benchmark currency",
+        "Global reserve status"
+      ]
+    },
+    "EUR": {
+      "daily": 1,
+      "weekly": 0,
+      "shortTerm": -2,
+      "longTerm": -1,
+      "cotSignal": "extreme short",
+      "macroScore": 3.8,
+      "drivers": [
+        "Rate -1.75% vs USD",
+        "Weak GDP growth",
+        "COT index 0"
+      ]
+    },
+    "GBP": {
+      "daily": 1,
+      "weekly": 0,
+      "shortTerm": 0,
+      "longTerm": 0,
+      "cotSignal": "extreme short",
+      "macroScore": 4.9,
+      "drivers": [
+        "Above-target inflation",
+        "Weak GDP growth",
+        "COT index 13"
+      ]
+    },
+    "JPY": {
+      "daily": 0,
+      "weekly": -1,
+      "shortTerm": 0,
+      "longTerm": 0,
+      "cotSignal": "extreme short",
+      "macroScore": 4.1,
+      "drivers": [
+        "Rate -4.75% vs USD",
+        "COT index 0",
+        "Lev funds bear"
+      ]
+    },
+    "CHF": {
+      "daily": 1,
+      "weekly": 0,
+      "shortTerm": -2,
+      "longTerm": -1,
+      "cotSignal": "extreme short",
+      "macroScore": 3.0,
+      "drivers": [
+        "Rate -3.75% vs USD",
+        "Weak GDP growth",
+        "COT index 0"
+      ]
+    },
+    "CAD": {
+      "daily": -1,
+      "weekly": -1,
+      "shortTerm": 0,
+      "longTerm": 0,
+      "cotSignal": "extreme short",
+      "macroScore": 4.3,
+      "drivers": [
+        "COT index 9",
+        "Lev funds bear"
+      ]
+    },
+    "AUD": {
+      "daily": 1,
+      "weekly": 0,
+      "shortTerm": 0,
+      "longTerm": 0,
+      "cotSignal": "extreme short",
+      "macroScore": 4.5,
+      "drivers": [
+        "Rate -1.15% vs USD",
+        "Above-target inflation",
+        "COT index 13"
+      ]
+    },
+    "NZD": {
+      "daily": 1,
+      "weekly": 0,
+      "shortTerm": 0,
+      "longTerm": 0,
+      "cotSignal": "n/a",
+      "macroScore": 4.5,
+      "drivers": [
+        "Above-target inflation",
+        "Weak GDP growth"
+      ]
+    }
+  },
+  "pairRecs": {
+    "daily": [
+      {
+        "pair": "USD/CAD",
+        "dir": "long",
+        "score": 95,
+        "entry": "1.3989",
+        "sl": "1.3970",
+        "tp": "1.4027",
+        "confs": [
+          "CAD COT bear",
+          "USD daily bias +1",
+          "Macro score 7.5/10"
+        ]
+      },
+      {
+        "pair": "CHF/CAD",
+        "dir": "long",
+        "score": 89,
+        "entry": "0.7964",
+        "sl": "0.7935",
+        "tp": "0.8023",
+        "confs": [
+          "CHF COT bear",
+          "CAD COT bear",
+          "CHF daily bias +1",
+          "Macro score 3.0/10"
+        ]
+      },
+      {
+        "pair": "GBP/CAD",
+        "dir": "long",
+        "score": 87,
+        "entry": "1.3407",
+        "sl": "1.3374",
+        "tp": "1.3473",
+        "confs": [
+          "GBP COT neutral",
+          "CAD COT bear",
+          "GBP daily bias +1",
+          "Macro score 4.9/10"
+        ]
+      },
+      {
+        "pair": "EUR/CAD",
+        "dir": "long",
+        "score": 86,
+        "entry": "1.1573",
+        "sl": "1.1556",
+        "tp": "1.1607",
+        "confs": [
+          "EUR COT bear",
+          "CAD COT bear",
+          "EUR daily bias +1",
+          "Macro score 3.8/10"
+        ]
+      },
+      {
+        "pair": "AUD/CAD",
+        "dir": "short",
+        "score": 86,
+        "entry": "0.7049",
+        "sl": "0.7080",
+        "tp": "0.6986",
+        "confs": [
+          "AUD COT neutral",
+          "CAD COT bear",
+          "AUD daily bias +1",
+          "Macro score 4.5/10"
+        ]
+      }
+    ],
+    "weekly": [
+      {
+        "pair": "USD/JPY",
+        "dir": "long",
+        "score": 80,
+        "entry": "160.1850",
+        "sl": "159.8976",
+        "tp": "160.7598",
+        "confs": [
+          "JPY COT bear",
+          "USD weekly bias +0",
+          "Macro score 7.5/10"
+        ]
+      },
+      {
+        "pair": "USD/CAD",
+        "dir": "long",
+        "score": 80,
+        "entry": "1.3989",
+        "sl": "1.3970",
+        "tp": "1.4027",
+        "confs": [
+          "CAD COT bear",
+          "USD weekly bias +0",
+          "Macro score 7.5/10"
+        ]
+      },
+      {
+        "pair": "CHF/CAD",
+        "dir": "long",
+        "score": 74,
+        "entry": "0.7964",
+        "sl": "0.7935",
+        "tp": "0.8023",
+        "confs": [
+          "CHF COT bear",
+          "CAD COT bear",
+          "CHF weekly bias +0",
+          "Macro score 3.0/10"
+        ]
+      },
+      {
+        "pair": "CHF/JPY",
+        "dir": "short",
+        "score": 73,
+        "entry": "0.7964",
+        "sl": "0.7993",
+        "tp": "0.7905",
+        "confs": [
+          "CHF COT bear",
+          "JPY COT bear",
+          "CHF weekly bias +0",
+          "Macro score 3.0/10"
+        ]
+      },
+      {
+        "pair": "EUR/CAD",
+        "dir": "long",
+        "score": 72,
+        "entry": "1.1573",
+        "sl": "1.1556",
+        "tp": "1.1607",
+        "confs": [
+          "EUR COT bear",
+          "CAD COT bear",
+          "EUR weekly bias +0",
+          "Macro score 3.8/10"
+        ]
+      }
+    ],
+    "shortterm": [
+      {
+        "pair": "USD/EUR",
+        "dir": "long",
+        "score": 100,
+        "entry": "1.1573",
+        "sl": "1.1556",
+        "tp": "1.1607",
+        "confs": [
+          "EUR COT bear",
+          "USD shortTerm bias +1",
+          "Macro score 7.5/10"
+        ]
+      },
+      {
+        "pair": "USD/CHF",
+        "dir": "long",
+        "score": 100,
+        "entry": "0.7964",
+        "sl": "0.7935",
+        "tp": "0.8023",
+        "confs": [
+          "CHF COT bear",
+          "USD shortTerm bias +1",
+          "Macro score 7.5/10"
+        ]
+      },
+      {
+        "pair": "GBP/CHF",
+        "dir": "long",
+        "score": 91,
+        "entry": "1.3407",
+        "sl": "1.3374",
+        "tp": "1.3473",
+        "confs": [
+          "GBP COT neutral",
+          "CHF COT bear",
+          "GBP shortTerm bias +0",
+          "Macro score 4.9/10"
+        ]
+      },
+      {
+        "pair": "AUD/CHF",
+        "dir": "short",
+        "score": 90,
+        "entry": "0.7049",
+        "sl": "0.7080",
+        "tp": "0.6986",
+        "confs": [
+          "AUD COT neutral",
+          "CHF COT bear",
+          "AUD shortTerm bias +0",
+          "Macro score 4.5/10"
+        ]
+      },
+      {
+        "pair": "NZD/CHF",
+        "dir": "short",
+        "score": 90,
+        "entry": "0.5835",
+        "sl": "0.5855",
+        "tp": "0.5796",
+        "confs": [
+          "CHF COT bear",
+          "NZD shortTerm bias +0",
+          "Macro score 4.5/10"
+        ]
+      }
+    ],
+    "longterm": [
+      {
+        "pair": "USD/CHF",
+        "dir": "long",
+        "score": 98,
+        "entry": "0.7964",
+        "sl": "0.7935",
+        "tp": "0.8023",
+        "confs": [
+          "CHF COT bear",
+          "USD longTerm bias +1",
+          "Macro score 7.5/10"
+        ]
+      },
+      {
+        "pair": "USD/EUR",
+        "dir": "long",
+        "score": 96,
+        "entry": "1.1573",
+        "sl": "1.1556",
+        "tp": "1.1607",
+        "confs": [
+          "EUR COT bear",
+          "USD longTerm bias +1",
+          "Macro score 7.5/10"
+        ]
+      },
+      {
+        "pair": "USD/JPY",
+        "dir": "long",
+        "score": 80,
+        "entry": "160.1850",
+        "sl": "159.8976",
+        "tp": "160.7598",
+        "confs": [
+          "JPY COT bear",
+          "USD longTerm bias +1",
+          "Macro score 7.5/10"
+        ]
+      },
+      {
+        "pair": "USD/CAD",
+        "dir": "long",
+        "score": 80,
+        "entry": "1.3989",
+        "sl": "1.3970",
+        "tp": "1.4027",
+        "confs": [
+          "CAD COT bear",
+          "USD longTerm bias +1",
+          "Macro score 7.5/10"
+        ]
+      },
+      {
+        "pair": "USD/AUD",
+        "dir": "long",
+        "score": 79,
+        "entry": "0.7049",
+        "sl": "0.7018",
+        "tp": "0.7111",
+        "confs": [
+          "AUD COT neutral",
+          "USD longTerm bias +1",
+          "Macro score 7.5/10"
+        ]
+      }
+    ]
+  },
+  "cme": [
+    {
+      "pair": "EUR/USD",
+      "oi": 871507,
+      "oiChg": -294150,
+      "vol": 479328,
+      "pcr": 0.9,
+      "maxPain": 1.1573
+    },
+    {
+      "pair": "GBP/USD",
+      "oi": 291371,
+      "oiChg": -50410,
+      "vol": 160254,
+      "pcr": 0.8,
+      "maxPain": 1.3407
+    },
+    {
+      "pair": "USD/JPY",
+      "oi": 505075,
+      "oiChg": -117810,
+      "vol": 277791,
+      "pcr": 0.9,
+      "maxPain": 160.18
+    },
+    {
+      "pair": "USD/CHF",
+      "oi": 115412,
+      "oiChg": -8360,
+      "vol": 63476,
+      "pcr": 0.9,
+      "maxPain": 0.7964
+    },
+    {
+      "pair": "USD/CAD",
+      "oi": 383773,
+      "oiChg": -140220,
+      "vol": 211075,
+      "pcr": 0.9,
+      "maxPain": 1.3989
+    },
+    {
+      "pair": "AUD/USD",
+      "oi": 314177,
+      "oiChg": -165080,
+      "vol": 172797,
+      "pcr": 0.8,
+      "maxPain": 0.7049
+    },
+    {
+      "pair": "NZD/USD",
+      "oi": 100000,
+      "oiChg": 0,
+      "vol": 55000,
+      "pcr": 0.8,
+      "maxPain": 0.5835
+    }
+  ],
+  "geopolitical": [
+    {
+      "title": "US-China Trade Tensions",
+      "risk": "high-risk",
+      "impact": "AUD, NZD bearish | Safe havens JPY/CHF bid",
+      "desc": "Tariff uncertainty dampens commodity demand and risk appetite."
+    },
+    {
+      "title": "Middle East Conflict",
+      "risk": "high-risk",
+      "impact": "Oil spike risk | USD, CHF, Gold safe haven bid",
+      "desc": "Geopolitical premium supports oil and safe-haven flows."
+    },
+    {
+      "title": "BOJ Intervention Risk",
+      "risk": "medium-risk",
+      "impact": "JPY volatility \u2014 watch 160 on USD/JPY",
+      "desc": "Ministry of Finance may intervene at extreme yen weakness."
+    },
+    {
+      "title": "Eurozone Energy",
+      "risk": "medium-risk",
+      "impact": "EUR bearish on energy shock risk",
+      "desc": "Energy dependency remains a structural EUR vulnerability."
+    },
+    {
+      "title": "UK Fiscal Policy",
+      "risk": "low-risk",
+      "impact": "Mild GBP volatility on budget cycles",
+      "desc": "Fiscal announcements can move gilt yields and GBP crosses."
+    },
+    {
+      "title": "Canada Policy",
+      "risk": "medium-risk",
+      "impact": "CAD tied to oil and BOC guidance",
+      "desc": "Oil price and rate path drive CAD sentiment."
+    }
+  ],
+  "events": [
+    {
+      "day": "Mon",
+      "time": "08:30 GMT",
+      "title": "US Manufacturing PMI",
+      "currency": "USD",
+      "impact": "medium",
+      "prev": "\u2014",
+      "forecast": "\u2014"
+    },
+    {
+      "day": "Tue",
+      "time": "09:00 GMT",
+      "title": "Eurozone CPI",
+      "currency": "EUR",
+      "impact": "high",
+      "prev": "\u2014",
+      "forecast": "\u2014"
+    },
+    {
+      "day": "Wed",
+      "time": "12:30 GMT",
+      "title": "US CPI",
+      "currency": "USD",
+      "impact": "high",
+      "prev": "\u2014",
+      "forecast": "\u2014"
+    },
+    {
+      "day": "Thu",
+      "time": "12:15 GMT",
+      "title": "ECB Rate Decision",
+      "currency": "EUR",
+      "impact": "high",
+      "prev": "\u2014",
+      "forecast": "\u2014"
+    },
+    {
+      "day": "Fri",
+      "time": "12:30 GMT",
+      "title": "US NFP",
+      "currency": "USD",
+      "impact": "high",
+      "prev": "\u2014",
+      "forecast": "\u2014"
+    }
+  ],
+  "cmeResources": [
+    {
+      "name": "CME FX Futures Quotes",
+      "desc": "Live quotes, settlements, and volume for all FX futures.",
+      "url": "https://www.cmegroup.com/markets/fx.html"
+    },
+    {
+      "name": "CME Direct",
+      "desc": "Professional trading interface with real-time CME data.",
+      "url": "https://www.cmedirect.com"
+    },
+    {
+      "name": "COT Reports (CFTC)",
+      "desc": "Weekly Commitments of Traders \u2014 disaggregated futures.",
+      "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm"
+    },
+    {
+      "name": "CME QuikStrike",
+      "desc": "Options analytics, P&L calculator, scenario analysis.",
+      "url": "https://www.cmegroup.com/tools-information/quikstrike.html"
+    },
+    {
+      "name": "BIS Data Portal",
+      "desc": "FX turnover and interbank statistics.",
+      "url": "https://data.bis.org"
+    }
+  ],
+  "macroQuick": [
+    {
+      "label": "Fed-ECB Spread",
+      "value": "-1.75%",
+      "dir": "bull",
+      "note": "\u2192 USD vs EUR carry"
+    },
+    {
+      "label": "Fed-BOJ Spread",
+      "value": "-4.75%",
+      "dir": "bull",
+      "note": "\u2192 USD/JPY carry differential"
+    },
+    {
+      "label": "VIX",
+      "value": "17.68",
+      "dir": "bull",
+      "note": "\u2192 Risk sentiment gauge"
+    },
+    {
+      "label": "DXY Weekly",
+      "value": "-0.32%",
+      "dir": "bear",
+      "note": "\u2192 USD basket trend"
+    },
+    {
+      "label": "US 10Y",
+      "value": "4.49%",
+      "dir": "bull",
+      "note": "\u2192 Yield-driven USD flows"
+    },
+    {
+      "label": "Gold",
+      "value": "4215.0",
+      "dir": "bull",
+      "note": "\u2192 Safe haven demand"
+    }
+  ],
+  "intermarket": {
+    "goldUsd": {
+      "gold": [
+        4629.89990234375,
+        4519.5,
+        4555.7998046875,
+        4681.89990234375,
+        4699.7998046875,
+        4720.39990234375,
+        4718.7001953125,
+        4677.60009765625,
+        4697.7001953125,
+        4678.10009765625,
+        4555.7998046875,
+        4552.5,
+        4506.2998046875,
+        4531.2998046875,
+        4539.7998046875,
+        4521.0,
+        4500.39990234375,
+        4447.5,
+        4499.2998046875,
+        4560.5,
+        4475.2001953125,
+        4489.10009765625,
+        4436.7001953125,
+        4475.7998046875,
+        4337.10009765625,
+        4335.89990234375,
+        4260.0,
+        4108.2001953125,
+        4090.300048828125,
+        4215.0
+      ],
+      "dxy": [
+        98.20999908447266,
+        98.47000122070312,
+        98.4800033569336,
+        98.0199966430664,
+        98.25,
+        97.83999633789062,
+        97.94000244140625,
+        98.29000091552734,
+        98.4800033569336,
+        98.87999725341797,
+        99.2699966430664,
+        98.97000122070312,
+        99.30000305175781,
+        99.11000061035156,
+        99.19000244140625,
+        99.31999969482422,
+        99.16999816894531,
+        99.20999908447266,
+        99.0199966430664,
+        98.91000366210938,
+        99.19999694824219,
+        99.22000122070312,
+        99.52999877929688,
+        99.41000366210938,
+        100.06999969482422,
+        100.05000305175781,
+        99.91000366210938,
+        99.94999694824219,
+        99.86000061035156,
+        99.75
+      ]
+    },
+    "spxJpy": {
+      "spx": [
+        7230.1201171875,
+        7200.75,
+        7259.22021484375,
+        7365.1201171875,
+        7337.10986328125,
+        7398.93017578125,
+        7412.83984375,
+        7400.9599609375,
+        7444.25,
+        7501.240234375,
+        7408.5,
+        7403.0498046875,
+        7353.60986328125,
+        7432.97021484375,
+        7445.72021484375,
+        7473.47021484375,
+        7519.1201171875,
+        7520.35986328125,
+        7563.6298828125,
+        7580.06005859375,
+        7599.9599609375,
+        7609.77978515625,
+        7553.68017578125,
+        7584.31005859375,
+        7383.740234375,
+        7405.72998046875,
+        7386.64990234375,
+        7266.990234375,
+        7394.2998046875,
+        7431.4599609375
+      ],
+      "usdjpy": [
+        157.19400024414062,
+        157.677001953125,
+        156.50799560546875,
+        156.82899475097656,
+        156.85800170898438,
+        157.2310028076172,
+        157.67100524902344,
+        157.8509979248047,
+        158.3820037841797,
+        158.843994140625,
+        158.86099243164062,
+        159.03500366210938,
+        158.88800048828125,
+        159.01800537109375,
+        158.9459991455078,
+        158.95399475097656,
+        159.2429962158203,
+        159.5679931640625,
+        159.27000427246094,
+        159.35299682617188,
+        159.63600158691406,
+        159.96800231933594,
+        159.94000244140625,
+        159.99000549316406,
+        160.32699584960938,
+        160.1739959716797,
+        160.38400268554688,
+        160.52699279785156,
+        160.1300048828125,
+        160.18499755859375
+      ]
+    },
+    "oilCad": {
+      "crude": [
+        101.94000244140625,
+        106.41999816894531,
+        102.2699966430664,
+        95.08000183105469,
+        94.80999755859375,
+        95.41999816894531,
+        98.06999969482422,
+        102.18000030517578,
+        101.0199966430664,
+        101.16999816894531,
+        105.41999816894531,
+        108.66000366210938,
+        107.7699966430664,
+        98.26000213623047,
+        96.3499984741211,
+        96.5999984741211,
+        93.88999938964844,
+        88.68000030517578,
+        88.9000015258789,
+        87.36000061035156,
+        92.16000366210938,
+        93.76000213623047,
+        96.0199966430664,
+        93.04000091552734,
+        90.54000091552734,
+        91.30000305175781,
+        88.19999694824219,
+        90.02999877929688,
+        87.70999908447266,
+        84.87999725341797
+      ],
+      "usdcad": [
+        1.3621100187301636,
+        1.3603500127792358,
+        1.3636900186538696,
+        1.366070032119751,
+        1.368299961090088,
+        1.367840051651001,
+        1.369729995727539,
+        1.3704700469970703,
+        1.3723700046539307,
+        1.3761299848556519,
+        1.3738700151443481,
+        1.374709963798523,
+        1.3747700452804565,
+        1.3775899410247803,
+        1.380210041999817,
+        1.3804099559783936,
+        1.3807799816131592,
+        1.384310007095337,
+        1.378290057182312,
+        1.3796299695968628,
+        1.3839199542999268,
+        1.3844499588012695,
+        1.3893200159072876,
+        1.3905999660491943,
+        1.3944400548934937,
+        1.3956300020217896,
+        1.3953800201416016,
+        1.3946800231933594,
+        1.3972400426864624,
+        1.398900032043457
+      ]
+    },
+    "bonds": {
+      "us10y": [
+        4.377999782562256,
+        4.446000099182129,
+        4.415999889373779,
+        4.355999946594238,
+        4.392000198364258,
+        4.363999843597412,
+        4.409999847412109,
+        4.4629998207092285,
+        4.480999946594238,
+        4.460999965667725,
+        4.59499979019165,
+        4.623000144958496,
+        4.666999816894531,
+        4.572000026702881,
+        4.585999965667725,
+        4.558000087738037,
+        4.493000030517578,
+        4.480999946594238,
+        4.454999923706055,
+        4.453000068664551,
+        4.474999904632568,
+        4.454999923706055,
+        4.491000175476074,
+        4.4770002365112305,
+        4.535999774932861,
+        4.552000045776367,
+        4.5279998779296875,
+        4.541999816894531,
+        4.4629998207092285,
+        4.486999988555908
+      ],
+      "tnx_proxy": [
+        4.377999782562256,
+        4.446000099182129,
+        4.415999889373779,
+        4.355999946594238,
+        4.392000198364258,
+        4.363999843597412,
+        4.409999847412109,
+        4.4629998207092285,
+        4.480999946594238,
+        4.460999965667725,
+        4.59499979019165,
+        4.623000144958496,
+        4.666999816894531,
+        4.572000026702881,
+        4.585999965667725,
+        4.558000087738037,
+        4.493000030517578,
+        4.480999946594238,
+        4.454999923706055,
+        4.453000068664551,
+        4.474999904632568,
+        4.454999923706055,
+        4.491000175476074,
+        4.4770002365112305,
+        4.535999774932861,
+        4.552000045776367,
+        4.5279998779296875,
+        4.541999816894531,
+        4.4629998207092285,
+        4.486999988555908
+      ]
+    },
+    "correlations": [
+      {
+        "pair": "EUR/USD",
+        "dxy": -0.94,
+        "gold": 0.8,
+        "oil": 0.43,
+        "spx": -0.23
+      },
+      {
+        "pair": "USD/JPY",
+        "dxy": 0.92,
+        "gold": -0.78,
+        "oil": -0.55,
+        "spx": 0.48
+      },
+      {
+        "pair": "USD/CAD",
+        "dxy": 0.91,
+        "gold": -0.84,
+        "oil": -0.71,
+        "spx": 0.39
+      },
+      {
+        "pair": "AUD/USD",
+        "dxy": -0.88,
+        "gold": 0.88,
+        "oil": 0.48,
+        "spx": 0.01
+      }
+    ]
+  }
+}

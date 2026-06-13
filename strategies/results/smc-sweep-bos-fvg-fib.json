@@ -1,0 +1,177 @@
+{
+  "summary": {
+    "totalTrades": 1,
+    "winRate": 0.0,
+    "netPips": -228.5,
+    "profitFactor": 0.0,
+    "maxDrawdownPips": 228.5,
+    "avgRR": 0.0,
+    "equity": [
+      0.0,
+      -228.5
+    ],
+    "monthlyReturns": [
+      {
+        "month": "2026-05",
+        "pips": -228.5
+      }
+    ],
+    "trades": [
+      {
+        "date": "2026-05-08 14:15",
+        "dir": "long",
+        "entry": 4726.9,
+        "exit": 4704.45,
+        "sl": 4704.65,
+        "tp": 4775.14,
+        "pips": -228.5,
+        "result": "loss"
+      }
+    ],
+    "period": "2026-04-02 \u2192 2026-06-12"
+  },
+  "meta": {
+    "filters": {
+      "htf_ema50": true,
+      "session": [
+        [
+          7,
+          16
+        ],
+        [
+          13,
+          21
+        ]
+      ],
+      "maxConsecutiveLosses": 2,
+      "maxLossesPerDay": 2
+    }
+  },
+  "comparison": {
+    "baseline": {
+      "totalTrades": 6,
+      "winRate": 16.7,
+      "netPips": -290.3,
+      "profitFactor": 0.67,
+      "maxDrawdownPips": 685.9,
+      "avgRR": 3.34,
+      "equity": [
+        0.0,
+        -183.6,
+        -187.6,
+        395.6,
+        167.1,
+        -46.0,
+        -290.3
+      ],
+      "monthlyReturns": [
+        {
+          "month": "2026-04",
+          "pips": -187.6
+        },
+        {
+          "month": "2026-05",
+          "pips": 141.6
+        },
+        {
+          "month": "2026-06",
+          "pips": -244.3
+        }
+      ],
+      "trades": [
+        {
+          "date": "2026-04-13 14:15",
+          "dir": "long",
+          "entry": 4741.55,
+          "exit": 4723.59,
+          "sl": 4723.79,
+          "tp": 4779.64,
+          "pips": -183.6,
+          "result": "loss"
+        },
+        {
+          "date": "2026-04-15 23:00",
+          "dir": "long",
+          "entry": 4829.29,
+          "exit": 4829.29,
+          "sl": 4829.49,
+          "tp": 4873.08,
+          "pips": -4.0,
+          "result": "loss"
+        },
+        {
+          "date": "2026-05-05 23:00",
+          "dir": "long",
+          "entry": 4581.39,
+          "exit": 4640.11,
+          "sl": 4581.59,
+          "tp": 4640.31,
+          "pips": 583.2,
+          "result": "win"
+        },
+        {
+          "date": "2026-05-08 14:15",
+          "dir": "long",
+          "entry": 4726.9,
+          "exit": 4704.45,
+          "sl": 4704.65,
+          "tp": 4775.14,
+          "pips": -228.5,
+          "result": "loss"
+        },
+        {
+          "date": "2026-05-27 10:30",
+          "dir": "long",
+          "entry": 4497.98,
+          "exit": 4477.08,
+          "sl": 4477.28,
+          "tp": 4543.37,
+          "pips": -213.1,
+          "result": "loss"
+        },
+        {
+          "date": "2026-06-10 14:30",
+          "dir": "long",
+          "entry": 4173.97,
+          "exit": 4149.94,
+          "sl": 4150.14,
+          "tp": 4225.14,
+          "pips": -244.3,
+          "result": "loss"
+        }
+      ],
+      "period": "2026-04-02 \u2192 2026-06-12"
+    },
+    "tuned": {
+      "totalTrades": 1,
+      "winRate": 0.0,
+      "netPips": -228.5,
+      "profitFactor": 0.0,
+      "maxDrawdownPips": 228.5,
+      "avgRR": 0.0,
+      "equity": [
+        0.0,
+        -228.5
+      ],
+      "monthlyReturns": [
+        {
+          "month": "2026-05",
+          "pips": -228.5
+        }
+      ],
+      "trades": [
+        {
+          "date": "2026-05-08 14:15",
+          "dir": "long",
+          "entry": 4726.9,
+          "exit": 4704.45,
+          "sl": 4704.65,
+          "tp": 4775.14,
+          "pips": -228.5,
+          "result": "loss"
+        }
+      ],
+      "period": "2026-04-02 \u2192 2026-06-12"
+    }
+  }
+}

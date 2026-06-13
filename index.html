@@ -27,6 +27,7 @@
         <span id="marketStatus">LOADING...</span>
       </div>
       <div class="live-time" id="liveTime"></div>
+      <div class="data-freshness" id="dataFreshness">Loading data…</div>
     </div>
     <div class="nav-right">
       <div class="nav-session-badges">
@@ -35,19 +36,27 @@
         <span class="session-badge" id="londonBadge">LON</span>
         <span class="session-badge" id="newYorkBadge">NYC</span>
       </div>
-      <button class="btn-alert" onclick="openAlertModal()" style="background:#0088cc; color:white; border:none; padding:6px 12px; border-radius:4px; font-weight:bold; cursor:pointer; margin-right:10px;">🔔 Alerts</button>
+      <button class="btn-alert" onclick="openAlertModal()">🔔 Alerts</button>
       <button class="btn-refresh" onclick="refreshAllData()" id="refreshBtn">↻ Refresh</button>
     </div>
   </nav>
 
-  <!-- ===================== TELEGRAM MODAL ===================== -->
-  <div id="alertModal" class="modal-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:999; justify-content:center; align-items:center;">
-    <div class="modal-content" style="background:var(--bg2); padding:30px; border-radius:8px; border:1px solid var(--panel-border); text-align:center; max-width:400px;">
-      <h3 style="margin-top:0; color:#0088cc;">🤖 Get Automated Telegram Alerts</h3>
-      <p style="color:var(--text2); font-size:14px; margin-bottom:20px;">Want to get notified the exact second the new COT data drops every Friday?</p>
-      <a href="https://t.me/DhruvilForex_bot" target="_blank" style="display:inline-block; background:#0088cc; color:white; padding:10px 20px; text-decoration:none; border-radius:6px; font-weight:bold; margin-bottom:15px;">👉 Open Telegram Bot</a>
-      <p style="font-size:12px; color:var(--text3); margin-bottom:20px;">Just press <b>START</b> in the chat to register your phone!</p>
-      <button onclick="closeAlertModal()" style="background:transparent; color:var(--text); border:1px solid var(--panel-border); padding:6px 15px; border-radius:4px; cursor:pointer;">Close</button>
+  <!-- Loading overlay -->
+  <div id="loadingOverlay" class="loading-overlay">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Loading market data…</div>
+  </div>
+
+  <div id="toastRoot" class="toast-root"></div>
+
+  <!-- Telegram Modal -->
+  <div id="alertModal" class="modal-overlay">
+    <div class="modal-content">
+      <h3 class="modal-title">🤖 Automated Telegram Alerts</h3>
+      <p class="modal-desc">Get notified when new COT data drops every Friday.</p>
+      <a href="https://t.me/DhruvilForex_bot" target="_blank" rel="noopener" class="modal-cta">👉 Open Telegram Bot</a>
+      <p class="modal-hint">Press <b>START</b> in the chat to register.</p>
+      <button onclick="closeAlertModal()" class="modal-close-btn">Close</button>
     </div>
   </div>
 
@@ -60,6 +69,7 @@
     <button class="tab-btn" onclick="showTab('bias', this)">🎯 Bias Matrix</button>
     <button class="tab-btn" onclick="showTab('pairs', this)">💱 Pair Recommendations</button>
     <button class="tab-btn" onclick="showTab('intermarket', this)">🔗 Intermarket</button>
+    <a href="strategy-lab.html" class="tab-btn tab-link">🧪 Strategy Lab</a>
   </div>
 
   <!-- ===================== CONTENT WRAPPER ===================== -->
@@ -72,39 +82,39 @@
       <div class="cards-row">
         <div class="metric-card card-dxy">
           <div class="card-label">DXY Index</div>
-          <div class="card-value" id="dxyValue">104.32</div>
-          <div class="card-change positive" id="dxyChange">▲ +0.31 (+0.30%)</div>
-          <div class="card-sub">Weekly: <span class="positive">▲ +0.82%</span></div>
+          <div class="card-value" id="dxyValue">—</div>
+          <div class="card-change" id="dxyChange">—</div>
+          <div class="card-sub" id="dxyWeekly">Weekly: —</div>
         </div>
         <div class="metric-card card-vix">
           <div class="card-label">VIX (Risk)</div>
-          <div class="card-value" id="vixValue">18.45</div>
-          <div class="card-change negative" id="vixChange">▼ -1.23 (-6.24%)</div>
-          <div class="card-sub">Sentiment: <span class="positive">Risk-ON</span></div>
+          <div class="card-value" id="vixValue">—</div>
+          <div class="card-change" id="vixChange">—</div>
+          <div class="card-sub" id="vixSentiment">Sentiment: —</div>
         </div>
         <div class="metric-card card-gold">
           <div class="card-label">Gold (XAU/USD)</div>
-          <div class="card-value" id="goldValue">3,247</div>
-          <div class="card-change positive" id="goldChange">▲ +18.4 (+0.57%)</div>
-          <div class="card-sub">COT Bias: <span class="positive">Bullish</span></div>
+          <div class="card-value" id="goldValue">—</div>
+          <div class="card-change" id="goldChange">—</div>
+          <div class="card-sub">Live · Yahoo Finance</div>
         </div>
         <div class="metric-card card-crude">
           <div class="card-label">Crude Oil (WTI)</div>
-          <div class="card-value" id="crudValue">78.14</div>
-          <div class="card-change negative" id="crudChange">▼ -0.92 (-1.16%)</div>
-          <div class="card-sub">Impact: <span class="negative">CAD bearish</span></div>
+          <div class="card-value" id="crudValue">—</div>
+          <div class="card-change" id="crudChange">—</div>
+          <div class="card-sub" id="crudImpact">Impact: —</div>
         </div>
         <div class="metric-card card-bonds">
           <div class="card-label">US10Y Yield</div>
-          <div class="card-value" id="bondsValue">4.62%</div>
-          <div class="card-change positive" id="bondsChange">▲ +0.04</div>
-          <div class="card-sub">USD Impact: <span class="positive">Bullish</span></div>
+          <div class="card-value" id="bondsValue">—</div>
+          <div class="card-change" id="bondsChange">—</div>
+          <div class="card-sub" id="bondsImpact">USD Impact: —</div>
         </div>
         <div class="metric-card card-rates">
           <div class="card-label">Fed Rate</div>
-          <div class="card-value">5.25%</div>
-          <div class="card-change neutral">Hold — Next: Jul</div>
-          <div class="card-sub">Divergence: <span class="positive">USD+</span></div>
+          <div class="card-value" id="fedRateValue">—</div>
+          <div class="card-change neutral">Policy · FOMC</div>
+          <div class="card-sub">Benchmark for rate spreads</div>
         </div>
       </div>
 
@@ -206,7 +216,7 @@
       <div class="panel" style="margin-top:20px">
         <div class="panel-header">
           <span class="panel-title">📊 COT Summary — All Major Currencies</span>
-          <span class="panel-badge">CFTC Week Ending May 13</span>
+          <span class="panel-badge" id="cotReportBadge">CFTC Weekly</span>
         </div>
         <div class="table-wrapper">
           <table class="data-table" id="cotSummaryTable">
@@ -236,7 +246,7 @@
       <div class="panel">
         <div class="panel-header">
           <span class="panel-title">🏦 Central Bank Interest Rates & Policy Stance</span>
-          <span class="panel-badge">Updated May 2026</span>
+          <span class="panel-badge" id="macroBadge">Fundamentals</span>
         </div>
         <div class="cb-grid" id="cbGrid"></div>
       </div>
@@ -395,7 +405,7 @@
       <div class="panel">
         <div class="panel-header">
           <span class="panel-title">💱 Best Pair Recommendations by Timeframe</span>
-          <span class="panel-badge">AI-Scored Confluences</span>
+          <span class="panel-badge">Computed · Live Feeds</span>
         </div>
         <div class="timeframe-tabs">
           <button class="tf-tab active" onclick="showTFTab('daily', this)">📅 Daily</button>
@@ -468,7 +478,6 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>
